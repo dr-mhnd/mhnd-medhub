@@ -22,6 +22,7 @@ A static, dependency-free medical education web app (HTML + CSS + vanilla JS) fo
 | `styles.css` | Design system (light and dark), layout, animations |
 | `data.js` | Core: category list, content template and the `MedHub.addSystem()` registry |
 | `data/*.js` | **Medical content**, one file per body system (9 systems, 56 topics, 280 flashcards, 280 MCQs) |
+| `data/images.js` | 93 medical images (anatomy diagrams, radiology, histology, clinical photos) keyed by `system/topic`, hot-linked from Wikimedia Commons with author + licence credits |
 | `app.js` | Router, views, flashcards, quiz and progress logic |
 
 ## Run locally

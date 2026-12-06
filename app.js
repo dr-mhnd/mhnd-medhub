@@ -534,11 +534,58 @@
   /* ---------------------------------------------------------------------
      Mode A — Quick Review
      --------------------------------------------------------------------- */
+  /* Medical images for a topic (Wikimedia Commons, with credit + licence) */
+  function renderFigures(s, topic) {
+    const imgs = (DATA.images || {})[s.id + '/' + topic.id];
+    if (!imgs || !imgs.length) return '';
+    return '<section class="figures figures-' + Math.min(imgs.length, 3) + '" aria-label="Images">' + imgs.map((im, i) =>
+      '<figure class="card figure-card">' +
+        '<button type="button" class="figure-zoom" data-fig="' + i + '" aria-label="Enlarge image: ' + esc(im.caption) + '">' +
+          '<img src="' + esc(im.src) + '" alt="' + esc(im.caption) + '" width="' + im.w + '" height="' + im.h + '" loading="lazy" decoding="async">' +
+          '<span class="zoom-badge" aria-hidden="true">' + icon('search', 'icon-sm') + '</span>' +
+        '</button>' +
+        '<figcaption><span class="fig-caption">' + fmt(im.caption) + '</span>' + figCredit(im) + '</figcaption>' +
+      '</figure>'
+    ).join('') + '</section>';
+  }
+
+  function figCredit(im) {
+    const lic = im.licenseUrl ? '<a href="' + esc(im.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(im.license) + '</a>' : esc(im.license);
+    return '<span class="fig-credit">Image: ' + esc(im.credit) + ' · ' + lic + ' · <a href="' + esc(im.source) + '" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></span>';
+  }
+
+  function openLightbox(im) {
+    let dlg = document.getElementById('lightbox');
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.id = 'lightbox';
+      dlg.className = 'lightbox';
+      dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.lightbox-close')) dlg.close(); });
+      document.body.appendChild(dlg);
+    }
+    dlg.innerHTML =
+      '<div class="lightbox-inner">' +
+        '<button type="button" class="lightbox-close" aria-label="Close image">&times;</button>' +
+        '<img src="' + esc(im.src) + '" alt="' + esc(im.caption) + '">' +
+        '<p class="lightbox-caption">' + fmt(im.caption) + '<br>' + figCredit(im) + '</p>' +
+      '</div>';
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else window.open(im.src, '_blank', 'noopener');
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.figure-zoom');
+    if (!btn) return;
+    const m = location.hash.match(/^#\/topic\/([^/]+)\/([^/]+)/);
+    const imgs = m && (DATA.images || {})[m[1] + '/' + m[2]];
+    if (imgs) openLightbox(imgs[+btn.dataset.fig]);
+  });
+
   function renderReview(s, topic, ws) {
     const sm = topic.summary;
     const list = items => '<ul class="bullets">' + items.map(p => '<li>' + fmt(p) + '</li>').join('') + '</ul>';
     let html = '';
     if (sm.overview) html += '<p class="review-overview">' + fmt(sm.overview) + '</p>';
+    html += renderFigures(s, topic);
     if (sm.sections && sm.sections.length) {
       html += '<div class="review-grid">' + sm.sections.map((sec, i) =>
         '<section class="card review-section"><h3><span class="num">' + (i + 1) + '</span>' + esc(sec.heading) + '</h3>' + list(sec.points) + '</section>'

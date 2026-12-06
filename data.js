@@ -51,8 +51,10 @@
     { id: 'clinical',   name: 'Clinical Examination & Diagnostics',  short: 'Clinical',    icon: 'stethoscope', description: 'Bedside examination, imaging and the investigations that guide decisions.' }
   ];
 
-  window.MEDICAL_DATA = { categories: categories, systems: [] };
+  window.MEDICAL_DATA = { categories: categories, systems: [], images: {} };
   window.MedHub = {
-    addSystem: function (system) { window.MEDICAL_DATA.systems.push(system); }
+    addSystem: function (system) { window.MEDICAL_DATA.systems.push(system); },
+    /* Images per topic, keyed 'systemId/topicId' → [{ src, w, h, caption, credit, license, licenseUrl, source }] (see data/images.js). */
+    addImages: function (map) { Object.assign(window.MEDICAL_DATA.images, map); }
   };
 })();
