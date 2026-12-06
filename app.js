@@ -1,5 +1,5 @@
 /* =========================================================================
-   MedAtlas — app.js
+   MhnD MedHub — app.js
    Vanilla ES6+ single-page app with hash routing (works on GitHub Pages).
 
    Routes
@@ -230,7 +230,7 @@
     else if (route.view === 'topic') title = renderTopic(route);
     else title = renderHome();
 
-    document.title = title ? title + ' · MedAtlas' : 'MedAtlas — Interactive Medical Learning';
+    document.title = title ? title + ' · MhnD MedHub' : 'MhnD MedHub — Interactive Medical Learning';
 
     if (isNewPage) {
       window.scrollTo(0, 0);
@@ -678,7 +678,8 @@
     const n = topic.mcqs.length;
     return {
       order: randomise ? shuffled(range(n)) : range(n),
-      optOrder: topic.mcqs.map(q => randomise ? shuffled(range(q.options.length)) : range(q.options.length)),
+      // Options are always shuffled so the correct answer's letter is never predictable.
+      optOrder: topic.mcqs.map(q => shuffled(range(q.options.length))),
       current: 0,
       answers: new Array(n).fill(null), // original option index chosen per original question index
       done: false

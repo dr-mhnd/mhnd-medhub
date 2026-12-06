@@ -1,5 +1,5 @@
 /* =========================================================
-   MedAtlas — styles.css
+   MhnD MedHub — styles.css
    Palette: clinical white · soft slate · navy #0F172A · teal #0D9488
    ========================================================= */
 
@@ -125,11 +125,18 @@ kbd {
 }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text) !important; }
-.brand-mark { width: 32px; height: 32px; color: var(--teal); }
-.brand-mark svg { width: 100%; height: 100%; }
-:root[data-theme="dark"] .brand-mark { color: #0D9488; }
-.brand-name { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
-.brand-name span { color: var(--teal); }
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 10px; flex: none;
+  display: grid; place-items: center;
+  background: #0D9488; color: #fff;
+  box-shadow: 0 6px 14px -8px rgba(13, 148, 136, .9);
+}
+.brand-mark svg { width: 21px; height: 21px; }
+.brand-name { font-weight: 800; font-size: 1.22rem; letter-spacing: -0.02em; white-space: nowrap; }
+.brand-mhnd { color: #0D9488; }
+.brand-medhub { color: #0F172A; }
+:root[data-theme="dark"] .brand-mhnd { color: #2DD4BF; }
+:root[data-theme="dark"] .brand-medhub { color: #FFFFFF; }
 .header-nav { margin-left: auto; display: flex; gap: 4px; }
 .nav-link { color: var(--text-2) !important; font-weight: 600; font-size: .92rem; padding: 8px 12px; border-radius: 8px; }
 .nav-link:hover { background: var(--surface-2); }
@@ -152,6 +159,27 @@ main { flex: 1; padding-top: 28px; padding-bottom: 64px; outline: none; }
 .site-footer { border-top: 1px solid var(--border); background: var(--surface); }
 .footer-inner { padding-top: 24px; padding-bottom: 28px; display: grid; gap: 6px; color: var(--muted); font-size: .88rem; }
 .footer-inner strong { color: var(--text-2); }
+.footer-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 6px; border-bottom: 1px solid var(--border);
+}
+.credit { font-size: .95rem; color: var(--text-2); }
+.credit strong { color: var(--text); font-weight: 700; }
+.credit-sep { color: var(--border-strong); margin: 0 6px; }
+.brand-inline { font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+.social-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 14px 6px 6px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text) !important; font-weight: 700; font-size: .9rem;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.social-link:hover { border-color: #E1306C; transform: translateY(-2px); box-shadow: var(--shadow); }
+.ig-icon {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%);
+}
+.ig-icon svg { width: 18px; height: 18px; }
 .link-btn { background: none; border: 0; padding: 0; color: var(--teal-strong); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 :root[data-theme="dark"] .link-btn { color: var(--teal); }
 

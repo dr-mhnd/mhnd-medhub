@@ -1,4 +1,8 @@
-# MedAtlas — Interactive Medical Learning
+# MhnD MedHub — Interactive Medical Learning
+
+Created & curated by **Dr. Mohanad Hamad** · Instagram [@dr.mhn.d](https://www.instagram.com/dr.mhn.d/)
+
+Live: https://mohanad28122001-art.github.io/medatlas/
 
 A static, dependency-free medical education web app (HTML + CSS + vanilla JS) for medical students and healthcare professionals. It runs on **GitHub Pages**.
 
@@ -16,7 +20,8 @@ A static, dependency-free medical education web app (HTML + CSS + vanilla JS) fo
 |------|---------|
 | `index.html` | Page shell, header and footer |
 | `styles.css` | Design system (light and dark), layout, animations |
-| `data.js` | **All medical content**. Edit this file to add systems, topics, flashcards and MCQs |
+| `data.js` | Core: category list, content template and the `MedHub.addSystem()` registry |
+| `data/*.js` | **Medical content**, one file per body system (9 systems, 56 topics, 280 flashcards, 280 MCQs) |
 | `app.js` | Router, views, flashcards, quiz and progress logic |
 
 ## Run locally
@@ -28,27 +33,13 @@ python -m http.server 8000
 # then open http://localhost:8000
 ```
 
-## Deploy to GitHub Pages
+## Deploy
 
-1. Create a new **public** repository on GitHub, e.g. `medatlas`.
-2. Upload the four files (`index.html`, `styles.css`, `data.js`, `app.js`), plus `README.md` and `.nojekyll`, to the repository root.
-   - Web upload: **Add file → Upload files → Commit changes**.
-   - Or with git:
-     ```bash
-     git init
-     git add .
-     git commit -m "Initial MedAtlas site"
-     git branch -M main
-     git remote add origin https://github.com/<your-username>/medatlas.git
-     git push -u origin main
-     ```
-3. In the repository, go to **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to *Deploy from a branch*, choose the branch **main** and the folder **/ (root)**, then click **Save**.
-5. After about a minute the site is live at `https://<your-username>.github.io/medatlas/`.
+The repo is published with GitHub Pages (branch `main`, root). Commit + push and the site updates in about a minute.
 
 ## Adding content
 
-Open `data.js`. The template at the top of the file shows every field. To make a placeholder topic "ready", add a `summary`, `flashcards` and/or `mcqs` to it:
+Open the system file in `data/` (e.g. `data/renal.js`) and add a topic to the right category (the template is at the top of `data.js`). To add a new system, create `data/<id>.js` calling `window.MedHub.addSystem({...})` and add a `<script>` tag for it in `index.html` before `app.js`.
 
 ```js
 { id: 'copd', title: 'Chronic Obstructive Pulmonary Disease (COPD)',
