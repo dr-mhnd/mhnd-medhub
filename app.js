@@ -265,7 +265,8 @@
     const mcqs = ready.reduce((n, t) => n + (t.mcqs ? t.mcqs.length : 0), 0);
 
     app.innerHTML =
-      '<section class="hero">' +
+      '<section class="hero has-portrait">' +
+        '<div class="hero-copy">' +
         '<span class="eyebrow">' + icon('pulse') + 'Interactive medical learning</span>' +
         '<h1>Explore the human body, <span class="accent">one system at a time.</span></h1>' +
         '<p class="lead">High-yield reviews, 3D flashcards and USMLE-style questions — organised by organ system for students and clinicians.</p>' +
@@ -279,6 +280,12 @@
           '<div><dt>Flashcards</dt><dd>' + cards + '</dd></div>' +
           '<div><dt>MCQs</dt><dd>' + mcqs + '</dd></div>' +
         '</dl>' +
+        '</div>' +
+        '<figure class="hero-portrait">' +
+          '<span class="portrait-halo" aria-hidden="true"></span>' +
+          '<picture><source media="(max-width: 900px)" srcset="assets/dr-mohanad-avatar.webp"><img src="assets/dr-mohanad.webp" alt="Dr. Mohanad Hamad" width="560" height="827" loading="eager" decoding="async"></picture>' +
+          '<figcaption><strong>Dr. Mohanad Hamad</strong><span>Founder &amp; Curator</span></figcaption>' +
+        '</figure>' +
       '</section>' +
       '<section id="results" aria-live="polite"></section>';
 
