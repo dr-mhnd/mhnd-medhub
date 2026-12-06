@@ -2,7 +2,7 @@
 
 Created & curated by **Dr. Mohanad Hamad** · Instagram [@dr.mhn.d](https://www.instagram.com/dr.mhn.d/)
 
-Live: https://mohanad28122001-art.github.io/mhnd-medhub/
+Live: https://dr-mhnd.github.io/mhnd-medhub/
 
 A static, dependency-free medical education web app (HTML + CSS + vanilla JS) for medical students and healthcare professionals. It runs on **GitHub Pages**.
 
