@@ -55,6 +55,19 @@
   window.MedHub = {
     addSystem: function (system) { window.MEDICAL_DATA.systems.push(system); },
     /* Images per topic, keyed 'systemId/topicId' → [{ src, w, h, caption, credit, license, licenseUrl, source }] (see data/images.js). */
-    addImages: function (map) { Object.assign(window.MEDICAL_DATA.images, map); }
+    addImages: function (map) { Object.assign(window.MEDICAL_DATA.images, map); },
+    /* Append extra flashcards / MCQs to topics of an already-registered system */
+    addMore: function (sysId, map) {
+      var sys = window.MEDICAL_DATA.systems.find(function (s) { return s.id === sysId; });
+      if (!sys) return;
+      sys.categories.forEach(function (c) {
+        c.topics.forEach(function (t) {
+          var extra = map[t.id];
+          if (!extra) return;
+          if (extra.flashcards) t.flashcards = (t.flashcards || []).concat(extra.flashcards);
+          if (extra.mcqs) t.mcqs = (t.mcqs || []).concat(extra.mcqs);
+        });
+      });
+    }
   };
 })();

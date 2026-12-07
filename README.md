@@ -21,7 +21,8 @@ A static, dependency-free medical education web app (HTML + CSS + vanilla JS) fo
 | `index.html` | Page shell, header and footer |
 | `styles.css` | Design system (light and dark), layout, animations |
 | `data.js` | Core: category list, content template and the `MedHub.addSystem()` registry |
-| `data/*.js` | **Medical content**, one file per body system (9 systems, 56 topics, 280 flashcards, 280 MCQs) |
+| `data/*.js` | **Medical content**, one file per body system (9 systems, 56 topics) — reviews plus flashcards/MCQs 1–5 |
+| `data/more/*.js` | Flashcards and MCQs 6–10 for every topic, appended with `window.MedHub.addMore(systemId, {...})` — **560 flashcards, 560 MCQs** in total (10 + 10 per topic) |
 | `data/images.js` | 93 medical images (anatomy diagrams, radiology, histology, clinical photos) keyed by `system/topic`, hot-linked from Wikimedia Commons with author + licence credits |
 | `app.js` | Router, views, flashcards, quiz and progress logic |
 
@@ -40,7 +41,7 @@ The repo is published with GitHub Pages (branch `main`, root). Commit + push and
 
 ## Adding content
 
-Open the system file in `data/` (e.g. `data/renal.js`) and add a topic to the right category (the template is at the top of `data.js`). To add a new system, create `data/<id>.js` calling `window.MedHub.addSystem({...})` and add a `<script>` tag for it in `index.html` before `app.js`.
+Open the system file in `data/` (e.g. `data/renal.js`) and add a topic to the right category (the template is at the top of `data.js`). To add a new system, create `data/<id>.js` calling `window.MedHub.addSystem({...})` and add a `<script>` tag for it in `index.html` before `app.js`. Extra cards/questions for existing topics can go in `data/more/<id>.js` via `window.MedHub.addMore('<id>', { '<topicId>': { flashcards: [...], mcqs: [...] } })`. Each system has its own accent colour, set in `ACCENTS` at the top of `app.js`.
 
 ```js
 { id: 'copd', title: 'Chronic Obstructive Pulmonary Disease (COPD)',

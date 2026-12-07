@@ -13,6 +13,15 @@
 
   const DATA = window.MEDICAL_DATA;
   const app = document.getElementById('app');
+
+  /* Per-system accent colours (designer palette, 9 distinct hues) */
+  const ACCENTS = {
+    respiratory: '#0284C7', cardiovascular: '#E11D48', nervous: '#7C3AED',
+    gastrointestinal: '#EA580C', hepatobiliary: '#65A30D', renal: '#4F46E5',
+    musculoskeletal: '#CA8A04', endocrine: '#C026D3', hematology: '#B91C1C'
+  };
+  const accentOf = id => ACCENTS[id] || '#0D9488';
+  const accentStyle = id => ' style="--accent:' + accentOf(id) + '"';
   const toastEl = document.getElementById('toast');
   const themeBtn = document.getElementById('themeToggle');
 
@@ -225,6 +234,9 @@
     const isNewPage = routeKey !== lastRouteKey;
     lastRouteKey = routeKey;
 
+    if (route.view === 'home') app.style.removeProperty('--accent');
+    else app.style.setProperty('--accent', accentOf(route.sysId));
+
     let title = '';
     if (route.view === 'system') title = renderSystem(route);
     else if (route.view === 'topic') title = renderTopic(route);
@@ -284,7 +296,10 @@
         '<figure class="hero-portrait">' +
           '<span class="portrait-halo" aria-hidden="true"></span>' +
           '<picture><source media="(max-width: 900px)" srcset="assets/dr-mohanad-avatar.webp"><img src="assets/dr-mohanad.webp" alt="Dr. Mohanad Hamad" width="560" height="827" loading="eager" decoding="async"></picture>' +
-          '<figcaption><strong>Dr. Mohanad Hamad</strong><span>Founder &amp; Curator</span></figcaption>' +
+          '<span class="portrait-floor" aria-hidden="true"></span>' +
+          '<figcaption><span class="cap-icon">' + icon('stethoscope') + '</span><span class="cap-text"><strong>Dr. Mohanad Hamad</strong><span>Founder &amp; Curator</span></span></figcaption>' +
+          '<span class="float-chip chip-a" aria-hidden="true">' + icon('quiz') + '<span><b>' + mcqs + '</b> USMLE-style MCQs</span></span>' +
+          '<span class="float-chip chip-b" aria-hidden="true">' + icon('cards') + '<span><b>' + cards + '</b> 3D flashcards</span></span>' +
         '</figure>' +
       '</section>' +
       '<section id="results" aria-live="polite"></section>';
@@ -319,7 +334,7 @@
     const topics = allTopics(s);
     const readyCount = topics.filter(x => isReady(x.topic)).length;
     const soon = readyCount === 0;
-    return '<a class="card system-card' + (soon ? ' is-soon' : '') + '" href="' + sysHref(s.id) + '">' +
+    return '<a class="card system-card' + (soon ? ' is-soon' : '') + '"' + accentStyle(s.id) + ' href="' + sysHref(s.id) + '">' +
       '<div class="system-card-top"><span class="system-icon">' + icon(s.icon) + '</span>' +
         (soon ? '<span class="badge badge-soon">Coming soon</span>' : '<span class="badge badge-ready">' + icon('check', 'icon-sm') + readyCount + ' ready</span>') +
       '</div>' +
@@ -374,7 +389,7 @@
       html += '<div class="results-block"><div class="section-head"><h2>Topics & diseases</h2><p>' + topicMatches.length + ' match' + (topicMatches.length > 1 ? 'es' : '') + '</p></div>' +
         '<div class="topic-results">' + topicMatches.slice(0, 40).map(({ s, topic, category }) => {
           const ready = isReady(topic);
-          return '<a class="card topic-result" href="' + (ready ? topicHref(s.id, topic.id) : sysHref(s.id, category.id)) + '">' +
+          return '<a class="card topic-result"' + accentStyle(s.id) + ' href="' + (ready ? topicHref(s.id, topic.id) : sysHref(s.id, category.id)) + '">' +
             '<span class="system-icon">' + icon(s.icon) + '</span>' +
             '<span class="topic-result-body"><strong>' + highlight(topic.title, tokens) + '</strong>' +
             '<span>' + esc(s.name) + ' › ' + esc(catMeta(category.id).name) + '</span></span>' +
